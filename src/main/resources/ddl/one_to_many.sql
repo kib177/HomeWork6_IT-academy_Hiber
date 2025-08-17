@@ -1,21 +1,19 @@
-CREATE TABLE Vote
+CREATE TABLE votes
 (
     id SERIAL PRIMARY KEY,
     name VARCHAR(100) NOT NULL
 
 );
 
-CREATE TABLE Genre
+CREATE TABLE genres
 (
     id   SERIAL PRIMARY KEY,
     name VARCHAR(100) NOT NULL
 );
 
-CREATE TABLE Vote_Genre
+CREATE TABLE votes_genres
 (
-    vote_id  SERIAL NOT NULL,
-    genre_id SERIAL NOT NULL UNIQUE,
-    FOREIGN KEY (vote_id) REFERENCES Vote (id) ON DELETE CASCADE,
-    FOREIGN KEY (genre_id) REFERENCES Genre (id) ON DELETE CASCADE,
+    vote_id  SERIAL NOT NULL REFERENCES votes (id) ON DELETE CASCADE,
+    genre_id SERIAL NOT NULL UNIQUE REFERENCES genres (id) ON DELETE CASCADE,
     PRIMARY KEY (vote_id, genre_id)
 );
