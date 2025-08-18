@@ -3,6 +3,7 @@ package by.HomeWork.jd2.entity.onetomany;
 import jakarta.persistence.*;
 
 import java.util.LinkedHashSet;
+import java.util.List;
 import java.util.Set;
 
 @Entity
@@ -49,7 +50,6 @@ public class GenreEntityOTM {
         return "Genre {" +
                 " id= " + id +
                 ", name=' " + name + '\'' +
-                ", votes= " + votes +
                 '}';
     }
 }

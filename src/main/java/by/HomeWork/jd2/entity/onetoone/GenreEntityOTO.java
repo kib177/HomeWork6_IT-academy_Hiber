@@ -7,16 +7,12 @@ import jakarta.persistence.*;
 public class GenreEntityOTO {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
-    @Column(name = "id", nullable = false)
     private long id;
 
     @Column(name = "name", nullable = false, length = 100)
     private String name;
 
-    @OneToOne (cascade = CascadeType.ALL)
-    @JoinTable(name = "votes_genres",
-            joinColumns = @JoinColumn(name = "genre_id"),
-            inverseJoinColumns = @JoinColumn(name = "vote_id"))
+    @OneToOne(cascade = CascadeType.ALL, mappedBy = "genres")
     private VoteEntityOTO votes;
 
     public Long getId() {
@@ -48,7 +44,6 @@ public class GenreEntityOTO {
         return "Genre {" +
                 " id= " + id +
                 ", name=' " + name + '\'' +
-                ", votes= " + votes +
                 '}';
     }
 }

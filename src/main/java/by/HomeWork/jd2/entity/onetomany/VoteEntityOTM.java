@@ -7,14 +7,13 @@ import jakarta.persistence.*;
 public class VoteEntityOTM {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
-    @Column(name = "id", nullable = false)
     private long id;
 
     @Column(name = "name", nullable = false, length = 100)
     private String name;
 
     @ManyToOne (cascade = CascadeType.ALL)
-    @JoinTable(name = "votes_genres",
+    @JoinTable(name = "votes_genres_OTM",
             joinColumns = @JoinColumn(name = "vote_id"),
             inverseJoinColumns = @JoinColumn(name = "genre_id"))
     private GenreEntityOTM genres;
@@ -48,7 +47,6 @@ public class VoteEntityOTM {
         return "Vote {" +
                 " id = " + id +
                 ", name ='" + name + '\'' +
-                ", genres = " + genres +
                 '}';
     }
 }

@@ -1,16 +1,14 @@
-package by.HomeWork.jd2.entity.service;
+package by.HomeWork.jd2.repository;
 
 import by.HomeWork.jd2.entity.onetoone.GenreEntityOTO;
 import by.HomeWork.jd2.entity.onetoone.VoteEntityOTO;
 import jakarta.persistence.EntityManager;
 import jakarta.persistence.EntityManagerFactory;
-import jakarta.persistence.Persistence;
 
-public class ServiceOTO {
-    public static void testOneToOne() {
+
+public class RepositoryOTO {
+    public static void testOneToOne(EntityManager em, EntityManagerFactory emf) {
         System.out.println("\n=== Test OneToOne ===");
-        EntityManagerFactory emf = Persistence.createEntityManagerFactory("test-pu");
-        EntityManager em = emf.createEntityManager();
 
         try {
             em.getTransaction().begin();

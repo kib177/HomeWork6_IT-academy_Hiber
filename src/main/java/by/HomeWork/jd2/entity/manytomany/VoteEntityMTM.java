@@ -10,7 +10,6 @@ import java.util.Set;
 public class VoteEntityMTM {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
-    @Column(name = "id", nullable = false)
     private long id;
 
     @Column(name = "name", nullable = false, length = 100)
@@ -18,9 +17,9 @@ public class VoteEntityMTM {
 
 
     @ManyToMany(cascade = {CascadeType.DETACH, CascadeType.MERGE, CascadeType.REFRESH})
-    @JoinTable(name = "votes_genres",
-            joinColumns = @JoinColumn(name = "genre_id"),
-            inverseJoinColumns = @JoinColumn(name = "vote_id"),
+    @JoinTable(name = "votes_genres_MTM",
+            joinColumns = @JoinColumn(name = "vote_id", referencedColumnName = "id"),
+            inverseJoinColumns = @JoinColumn(name = "genre_id", referencedColumnName = "id"),
             uniqueConstraints = {})
     private Set<GenreEntityMTM> genres = new LinkedHashSet<>();
 
@@ -53,7 +52,6 @@ public class VoteEntityMTM {
         return "Vote {" +
                 " id = " + id +
                 ", name ='" + name + '\'' +
-                ", genres = " + genres +
                 '}';
     }
 }

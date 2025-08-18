@@ -10,7 +10,6 @@ import java.util.Set;
 public class GenreEntityMTM {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
-    @Column(name = "id", nullable = false)
     private long id;
 
     @Column(name = "name", nullable = false, length = 100)
@@ -49,7 +48,6 @@ public class GenreEntityMTM {
         return "Genre {" +
                 " id= " + id +
                 ", name=' " + name + '\'' +
-                ", votes= " + votes +
                 '}';
     }
 }

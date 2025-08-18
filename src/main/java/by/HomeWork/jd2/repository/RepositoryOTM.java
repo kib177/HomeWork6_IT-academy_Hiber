@@ -1,16 +1,13 @@
-package by.HomeWork.jd2.entity.service;
+package by.HomeWork.jd2.repository;
 
 import by.HomeWork.jd2.entity.onetomany.GenreEntityOTM;
 import by.HomeWork.jd2.entity.onetomany.VoteEntityOTM;
 import jakarta.persistence.EntityManager;
 import jakarta.persistence.EntityManagerFactory;
-import jakarta.persistence.Persistence;
 
-public class ServiceOTM {
-    public static void testOneToMany() {
+public class RepositoryOTM {
+    public static void testOneToMany(EntityManager em, EntityManagerFactory emf) {
         System.out.println("\n=== Test OneToMany ===");
-        EntityManagerFactory emf = Persistence.createEntityManagerFactory("test-pu");
-        EntityManager em = emf.createEntityManager();
 
         try {
             em.getTransaction().begin();
