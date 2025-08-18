@@ -7,26 +7,24 @@ import java.util.Set;
 
 @Entity
 @Table(name = "genres")
-public class Genre {
+public class GenreEntityOTM {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     @Column(name = "id", nullable = false)
-    private Integer id;
+    private long id;
 
     @Column(name = "name", nullable = false, length = 100)
     private String name;
 
-    @ManyToMany (cascade = {CascadeType.PERSIST, CascadeType.MERGE})
-    @JoinTable(name = "votes_genres",
-            joinColumns = @JoinColumn(name = "genre_id"),
-            inverseJoinColumns = @JoinColumn(name = "vote_id"))
-    private Set<Vote> votes = new LinkedHashSet<>();
+    @OneToMany(cascade = CascadeType.ALL,
+            mappedBy = "genres")
+    private Set<VoteEntityOTM> votes = new LinkedHashSet<>();
 
-    public Integer getId() {
+    public Long getId() {
         return id;
     }
 
-    public void setId(Integer id) {
+    public void setId(Long id) {
         this.id = id;
     }
 
@@ -38,11 +36,11 @@ public class Genre {
         this.name = name;
     }
 
-    public Set<Vote> getVotes() {
+    public Set<VoteEntityOTM> getVotes() {
         return votes;
     }
 
-    public void setVotes(Set<Vote> votes) {
+    public void setVotes(Set<VoteEntityOTM> votes) {
         this.votes = votes;
     }
 

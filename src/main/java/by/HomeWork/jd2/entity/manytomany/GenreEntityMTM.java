@@ -6,24 +6,24 @@ import java.util.LinkedHashSet;
 import java.util.Set;
 
 @Entity
-@Table(name = "votes")
-public class Vote {
+@Table(name = "genres")
+public class GenreEntityMTM {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     @Column(name = "id", nullable = false)
-    private Integer id;
+    private long id;
 
     @Column(name = "name", nullable = false, length = 100)
     private String name;
 
-    @ManyToMany(mappedBy = "votes")
-    private Set<Genre> genres = new LinkedHashSet<>();
+    @ManyToMany(mappedBy = "genres", cascade = {CascadeType.DETACH, CascadeType.MERGE, CascadeType.REFRESH})
+    private Set<VoteEntityMTM> votes = new LinkedHashSet<>();
 
-    public Integer getId() {
+    public Long getId() {
         return id;
     }
 
-    public void setId(Integer id) {
+    public void setId(Long id) {
         this.id = id;
     }
 
@@ -35,20 +35,21 @@ public class Vote {
         this.name = name;
     }
 
-    public Set<Genre> getGenres() {
-        return genres;
+    public Set<VoteEntityMTM> getVotes() {
+        return votes;
     }
 
-    public void setGenres(Set<Genre> genres) {
-        this.genres = genres;
+    public void setVotes(Set<VoteEntityMTM> votes) {
+        this.votes = votes;
     }
+
 
     @Override
     public String toString() {
-        return "Vote {" +
-                " id = " + id +
-                ", name ='" + name + '\'' +
-                ", genres = " + genres +
+        return "Genre {" +
+                " id= " + id +
+                ", name=' " + name + '\'' +
+                ", votes= " + votes +
                 '}';
     }
 }

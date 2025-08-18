@@ -1,29 +1,26 @@
-package by.HomeWork.jd2.entity.onetomany;
+package by.HomeWork.jd2.entity.onetoone;
 
 import jakarta.persistence.*;
 
-import java.util.LinkedHashSet;
-import java.util.Set;
-
 @Entity
 @Table(name = "votes")
-public class Vote {
+public class VoteEntityOTO {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     @Column(name = "id", nullable = false)
-    private Integer id;
+    private long id;
 
     @Column(name = "name", nullable = false, length = 100)
     private String name;
 
-    @ManyToMany(mappedBy = "votes")
-    private Set<Genre> genres = new LinkedHashSet<>();
+    @OneToOne(mappedBy = "votes")
+    private GenreEntityOTO genres;
 
-    public Integer getId() {
+    public Long getId() {
         return id;
     }
 
-    public void setId(Integer id) {
+    public void setId(Long id) {
         this.id = id;
     }
 
@@ -35,11 +32,11 @@ public class Vote {
         this.name = name;
     }
 
-    public Set<Genre> getGenres() {
+    public GenreEntityOTO getGenres() {
         return genres;
     }
 
-    public void setGenres(Set<Genre> genres) {
+    public void setGenres(GenreEntityOTO genres) {
         this.genres = genres;
     }
 
